@@ -2224,4 +2224,27 @@ async function rtAdminResume(){if(!isAdminPage()||adm)return;try{const d=await a
 addEventListener('beforeunload',()=>{try{if(isAdminPage()&&adm)sessionStorage.setItem('rt_tab',tab)}catch(e){}});
 
 boot().then(()=>{rtApplySite();rtAdminResume();ckBoot();loadWish();dsPollStart()}).catch(()=>{});
+ <script>
+(function () {
+  // Only show the entry screen if the browser would block sound (direct URL visits)
+  var T = new (window.AudioContext || window.webkitAudioContext)();
+  var blocked = T.state === 'suspended';
+  try { T.close(); } catch (e) {}
+  if (!blocked) return;
+
+  var o = document.createElement('div');
+  o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;' +
+    'align-items:center;justify-content:center;color:#fff;font:700 15px Sora,sans-serif;letter-spacing:.25em;cursor:pointer';
+  o.innerHTML = '<div style="font-size:30px;margin-bottom:16px">RENDER TWINS</div>' +
+                '<div style="opacity:.7">CLICK TO ENTER</div>';
+  function go() {
+    window.removeEventListener('keydown', go, true);
+    o.style.transition = 'opacity .5s'; o.style.opacity = '0';
+    setTimeout(function () { o.remove(); }, 500);
+  }
+  o.addEventListener('pointerdown', go);
+  window.addEventListener('keydown', go, true);
+  document.body.appendChild(o);
+})();
+</script>
 </script></body></html>
