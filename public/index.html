@@ -2224,7 +2224,6 @@ async function rtAdminResume(){if(!isAdminPage()||adm)return;try{const d=await a
 addEventListener('beforeunload',()=>{try{if(isAdminPage()&&adm)sessionStorage.setItem('rt_tab',tab)}catch(e){}});
 
 boot().then(()=>{rtApplySite();rtAdminResume();ckBoot();loadWish();dsPollStart()}).catch(()=>{});
- <script>
 (function () {
   // Only show the entry screen if the browser would block sound (direct URL visits)
   var T = new (window.AudioContext || window.webkitAudioContext)();
@@ -2246,5 +2245,4 @@ boot().then(()=>{rtApplySite();rtAdminResume();ckBoot();loadWish();dsPollStart()
   window.addEventListener('keydown', go, true);
   document.body.appendChild(o);
 })();
-</script>
 </script></body></html>
